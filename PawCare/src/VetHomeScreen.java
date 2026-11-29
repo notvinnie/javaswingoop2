@@ -13,7 +13,7 @@ public class VetHomeScreen {
 
         petsButton.addActionListener(e -> app.showAllPets());
         recordsButton.addActionListener(e -> app.showRecords());
-        ownersButton.addActionListener(e -> app.comingSoon("Pet Owners"));
+        ownersButton.addActionListener(e -> app.showOwners());
         profileButton.addActionListener(e -> app.showEditProfile());
         logoutButton.addActionListener(e -> app.logout());
     }

@@ -28,6 +28,7 @@ public class Main extends JFrame {
     private final EditProfileScreen editProfile = new EditProfileScreen(this);
     private final PetsScreen petsScreen = new PetsScreen(this);
     private final PetFormScreen petForm = new PetFormScreen(this);
+    private final OwnerDirectoryScreen ownersScreen = new OwnerDirectoryScreen(this);
     public final List<Appointment> appointments = new ArrayList<>();
     private final BookAppointmentScreen bookingScreen = new BookAppointmentScreen(this);
     public final List<MedicalRecord> records = new ArrayList<>();
@@ -52,6 +53,7 @@ public class Main extends JFrame {
         root.add(centered(editProfile.getPanel(), 400, 520), "editProfile");
         root.add(centered(petsScreen.getPanel(), 600, 420), "pets");
         root.add(centered(petForm.getPanel(), 400, 500), "petForm");
+        root.add(centered(ownersScreen.getPanel(), 600, 420), "owners");
         root.add(centered(bookingScreen.getPanel(), 400, 480), "booking");
         root.add(centered(appointmentsScreen.getPanel(), 660, 420), "appointments");
         root.add(centered(allPetsScreen.getPanel(), 660, 420), "allPets");
@@ -157,6 +159,11 @@ public class Main extends JFrame {
     public void showPetForm(Pet pet) {
         petForm.refresh(pet);
         showScreen("petForm");
+    }
+
+    public void showOwners() {
+        ownersScreen.refresh();
+        showScreen("owners");
     }
 
     public void showBooking() {
