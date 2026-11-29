@@ -12,7 +12,7 @@ public class DeskHomeScreen {
         greetingLabel.setFont(greetingLabel.getFont().deriveFont(Font.BOLD, 20f));
 
         appointmentsButton.addActionListener(e -> app.showAppointments());
-        ownersButton.addActionListener(e -> app.comingSoon("Pet Owners"));
+        ownersButton.addActionListener(e -> app.showOwners());
         billingButton.addActionListener(e -> app.showBilling());
         remindersButton.addActionListener(e -> app.sendReminders());
         profileButton.addActionListener(e -> app.showEditProfile());

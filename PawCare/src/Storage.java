@@ -9,6 +9,7 @@ public class Storage {
 
     // everything that gets saved, bundled together
     public static class Data implements Serializable {
+        @Serial
         private static final long serialVersionUID = 1L;
         public Map<String, User> accounts = new HashMap<>();
         public List<Pet> pets = new ArrayList<>();
