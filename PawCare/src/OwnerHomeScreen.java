@@ -13,8 +13,8 @@ public class OwnerHomeScreen {
 
         petsButton.addActionListener(e -> app.showPets());
         bookButton.addActionListener(e -> app.showBooking());
-        billsButton.addActionListener(e -> app.comingSoon("Medical Bills"));
-        recordsButton.addActionListener(e -> app.comingSoon("Medical Records"));
+        billsButton.addActionListener(e -> app.showMyBills());
+        recordsButton.addActionListener(e -> app.showMyRecords());
         profileButton.addActionListener(e -> app.showEditProfile());
         logoutButton.addActionListener(e -> app.logout());
     }

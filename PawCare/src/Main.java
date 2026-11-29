@@ -32,6 +32,10 @@ public class Main extends JFrame {
     private final AllPetsScreen allPetsScreen = new AllPetsScreen(this);
     private final RecordsScreen recordsScreen = new RecordsScreen(this);
     private final RecordFormScreen recordForm = new RecordFormScreen(this);
+    public final List<Bill> bills = new ArrayList<>();
+    private final BillingScreen billingScreen = new BillingScreen(this);
+    private final MyBillsScreen myBillsScreen = new MyBillsScreen(this);
+    private final MyRecordsScreen myRecordsScreen = new MyRecordsScreen(this);
 
     public Main() {
         root.add(centered(new LoginScreen(this).getPanel(), 380, 320), "login");
@@ -47,6 +51,9 @@ public class Main extends JFrame {
         root.add(centered(allPetsScreen.getPanel(), 660, 420), "allPets");
         root.add(centered(recordsScreen.getPanel(), 660, 420), "records");
         root.add(centered(recordForm.getPanel(), 420, 440), "recordForm");
+        root.add(centered(billingScreen.getPanel(), 660, 420), "billing");
+        root.add(centered(myBillsScreen.getPanel(), 600, 420), "myBills");
+        root.add(centered(myRecordsScreen.getPanel(), 660, 420), "myRecords");
 
         setLayout(new BorderLayout());
         add(buildHeader(), BorderLayout.NORTH);
@@ -134,6 +141,34 @@ public class Main extends JFrame {
     public void showRecords() {
         recordsScreen.refresh();
         showScreen("records");
+    }
+
+    public void showBilling() {
+        billingScreen.refresh();
+        showScreen("billing");
+    }
+
+    public void showMyBills() {
+        myBillsScreen.refresh();
+        showScreen("myBills");
+    }
+
+    public void showMyRecords() {
+        myRecordsScreen.refresh();
+        showScreen("myRecords");
+    }
+
+    // the bill for a medical record, or null if it hasn't been billed yet
+    public Bill billFor(MedicalRecord record) {
+        for (Bill b : bills) {
+            if (b.record == record) return b;
+        }
+        return null;
+    }
+
+    // formats an amount, like "PHP 1,250.00"
+    public static String money(double amount) {
+        return String.format("PHP %,.2f", amount);
     }
 
     // record == null: new record (pet may be preselected); otherwise edit that record

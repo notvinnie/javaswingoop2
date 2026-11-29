@@ -13,7 +13,7 @@ public class DeskHomeScreen {
 
         appointmentsButton.addActionListener(e -> app.showAppointments());
         ownersButton.addActionListener(e -> app.comingSoon("Pet Owners"));
-        billingButton.addActionListener(e -> app.comingSoon("Billing"));
+        billingButton.addActionListener(e -> app.showBilling());
         remindersButton.addActionListener(e -> app.sendReminders());
         profileButton.addActionListener(e -> app.showEditProfile());
         logoutButton.addActionListener(e -> app.logout());
