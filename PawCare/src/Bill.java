@@ -1,7 +1,8 @@
 import java.time.LocalDate;
 
-public class Bill {
-    private static int nextId = 1;
+public class Bill implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
+    static int nextId = 1;
 
     public final int id;
     public final MedicalRecord record;

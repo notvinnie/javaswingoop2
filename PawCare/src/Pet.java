@@ -1,5 +1,6 @@
-public class Pet {
-    private static int nextId = 1;
+public class Pet implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
+    static int nextId = 1;
 
     public final int id;
     public final String ownerUsername;

@@ -9,6 +9,8 @@ import java.util.Map;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 
 public class Main extends JFrame {
@@ -36,8 +38,12 @@ public class Main extends JFrame {
     private final BillingScreen billingScreen = new BillingScreen(this);
     private final MyBillsScreen myBillsScreen = new MyBillsScreen(this);
     private final MyRecordsScreen myRecordsScreen = new MyRecordsScreen(this);
+    private final JLabel userLabel = new JLabel("");
 
     public Main() {
+        if (!Storage.load(this)) {
+            seedDemoData();
+        }
         root.add(centered(new LoginScreen(this).getPanel(), 380, 320), "login");
         root.add(centered(new SignUpScreen(this).getPanel(), 380, 470), "signup");
         root.add(centered(ownerHome.getPanel(), 380, 440), "ownerHome");
@@ -65,6 +71,35 @@ public class Main extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         showScreen("login");
+        // save when the window closes, and every 3 seconds as a safety net
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                Storage.save(Main.this);
+            }
+        });
+        new javax.swing.Timer(3000, e -> Storage.save(this)).start();
+    }
+
+    // demo accounts so the app isn't empty the first time it runs
+    private void seedDemoData() {
+        User owner = new User("owner", "owner123", Role.PET_OWNER, "Maria Santos");
+        owner.phone = "09171234567";
+        accounts.put("owner", owner);
+        accounts.put("vet", new User("vet", "vet12345", Role.VETERINARIAN, "Dr. Juan Cruz"));
+        accounts.put("desk", new User("desk", "desk1234", Role.FRONT_DESK, "Ana Reyes"));
+
+        Pet buddy = new Pet("owner", "Buddy", "Dog", "Golden Retriever", 3, "Allergic to chicken");
+        Pet mimi = new Pet("owner", "Mimi", "Cat", "Persian", 2, "");
+        pets.add(buddy);
+        pets.add(mimi);
+
+        appointments.add(new Appointment("owner", buddy,
+                LocalDate.now().plusDays(1), LocalTime.of(10, 0), "Annual check-up"));
+
+        records.add(new MedicalRecord(mimi, LocalDate.now().minusDays(14),
+                "Ear infection", "Ear drops for 7 days", "Recheck if symptoms return",
+                "Dr. Juan Cruz"));
     }
 
     // styles a screen and centers it at a fixed size on the mint background
@@ -79,15 +114,20 @@ public class Main extends JFrame {
     }
 
     private JPanel buildHeader() {
-        JPanel header = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 14));
+        JPanel header = new JPanel(new BorderLayout());
         header.setBackground(Theme.PRIMARY);
-        header.setBorder(new MatteBorder(0, 0, 4, 0, Theme.ACCENT));
+        header.setBorder(new CompoundBorder(
+                new MatteBorder(0, 0, 4, 0, Theme.ACCENT),
+                new EmptyBorder(14, 20, 10, 20)));
 
         JLabel title = new JLabel("PawCare  |  Veterinary Clinic System");
         title.setForeground(Color.WHITE);
         title.setFont(title.getFont().deriveFont(Font.BOLD, 18f));
 
-        header.add(title);
+        userLabel.setForeground(Color.WHITE);
+
+        header.add(title, BorderLayout.WEST);
+        header.add(userLabel, BorderLayout.EAST);
         return header;
     }
 
@@ -96,6 +136,7 @@ public class Main extends JFrame {
     }
 
     public void goHome() {
+        userLabel.setText(currentUser.fullName + "  |  " + currentUser.role);
         switch (currentUser.role) {
             case PET_OWNER -> { ownerHome.refresh(); showScreen("ownerHome"); showOwnerReminders(); }
             case VETERINARIAN -> { vetHome.refresh(); showScreen("vetHome"); }
@@ -277,6 +318,7 @@ public class Main extends JFrame {
     }
 
     public void logout() {
+        userLabel.setText("");
         currentUser = null;
         showScreen("login");
     }
@@ -302,3 +344,4 @@ public class Main extends JFrame {
         SwingUtilities.invokeLater(() -> new Main().setVisible(true));
     }
 }
+

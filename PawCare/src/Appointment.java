@@ -1,10 +1,10 @@
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class Appointment {
+public class Appointment implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
+    static int nextId = 1;
     public enum Status { PENDING, CONFIRMED, CANCELLED }
-
-    private static int nextId = 1;
 
     public final int id;
     public final String ownerUsername;

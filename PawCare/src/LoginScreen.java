@@ -9,9 +9,11 @@ public class LoginScreen {
 
     public LoginScreen(Main app) {
         loginButton.addActionListener(e -> {
+
             String name = textField1.getText().trim();
             String pass = new String(passwordField1.getPassword());
             User user = app.accounts.get(name);
+
 
             if (user == null) {                                   // Check Account Availability
                 JOptionPane.showMessageDialog(mainPanel, "No account found. Please sign up.");
@@ -27,6 +29,7 @@ public class LoginScreen {
         });
 
         signUpButton.addActionListener(e -> app.showScreen("signup"));
+        passwordField1.addActionListener(e -> loginButton.doClick());
     }
 
     public JPanel getPanel() {
