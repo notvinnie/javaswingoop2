@@ -105,26 +105,31 @@ public class Main extends JFrame {
     }
 
     // styles a screen and centers it at a fixed size on the mint background
+    // styles a screen, then centers it on the gradient backdrop (shrinks/grows with the window)
     private JPanel centered(JPanel screen, int width, int height) {
         Theme.styleScreen(screen);
-        screen.setPreferredSize(new Dimension(width, height));
-
-        JPanel wrapper = new JPanel(new GridBagLayout());
-        wrapper.setBackground(Theme.BACKGROUND);
-        wrapper.add(screen);
-        return wrapper;
+        return new BackdropPanel(screen, width, height);
     }
 
     private JPanel buildHeader() {
-        JPanel header = new JPanel(new BorderLayout());
-        header.setBackground(Theme.PRIMARY);
+        JPanel header = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setPaint(new GradientPaint(0, 0, Theme.PRIMARY_DARK, getWidth(), 0, Theme.PRIMARY));
+                g2.fillRect(0, 0, getWidth(), getHeight());
+                g2.dispose();
+            }
+        };
         header.setBorder(new CompoundBorder(
                 new MatteBorder(0, 0, 4, 0, Theme.ACCENT),
-                new EmptyBorder(14, 20, 10, 20)));
+                new EmptyBorder(12, 20, 10, 20)));
 
         JLabel title = new JLabel("PawCare  |  Veterinary Clinic System");
         title.setForeground(Color.WHITE);
         title.setFont(title.getFont().deriveFont(Font.BOLD, 18f));
+        title.setIcon(Theme.pawIcon(28, Theme.ACCENT));
+        title.setIconTextGap(10);
 
         userLabel.setForeground(Color.WHITE);
 
