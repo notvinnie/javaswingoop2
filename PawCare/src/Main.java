@@ -39,7 +39,7 @@ public class Main extends JFrame {
     private final BillingScreen billingScreen = new BillingScreen(this);
     private final MyBillsScreen myBillsScreen = new MyBillsScreen(this);
     private final MyRecordsScreen myRecordsScreen = new MyRecordsScreen(this);
-    private final JLabel userLabel = new JLabel("");
+    private final Theme.Header header = new Theme.Header();
 
     public Main() {
         if (!Storage.load(this)) {
@@ -68,8 +68,9 @@ public class Main extends JFrame {
         add(root, BorderLayout.CENTER);
 
         setTitle("PawCare - Veterinary Clinic System");
-        setSize(730, 600);
-        setMinimumSize(new Dimension(700, 550));
+        setSize(780, 700);
+        setMinimumSize(new Dimension(740, 650));
+        setIconImage(Theme.appIcon());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         showScreen("login");
@@ -112,29 +113,6 @@ public class Main extends JFrame {
     }
 
     private JPanel buildHeader() {
-        JPanel header = new JPanel(new BorderLayout()) {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                g2.setPaint(new GradientPaint(0, 0, Theme.PRIMARY_DARK, getWidth(), 0, Theme.PRIMARY));
-                g2.fillRect(0, 0, getWidth(), getHeight());
-                g2.dispose();
-            }
-        };
-        header.setBorder(new CompoundBorder(
-                new MatteBorder(0, 0, 4, 0, Theme.ACCENT),
-                new EmptyBorder(12, 20, 10, 20)));
-
-        JLabel title = new JLabel("PawCare  |  Veterinary Clinic System");
-        title.setForeground(Color.WHITE);
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 18f));
-        title.setIcon(Theme.pawIcon(28, Theme.ACCENT));
-        title.setIconTextGap(10);
-
-        userLabel.setForeground(Color.WHITE);
-
-        header.add(title, BorderLayout.WEST);
-        header.add(userLabel, BorderLayout.EAST);
         return header;
     }
 
@@ -143,7 +121,7 @@ public class Main extends JFrame {
     }
 
     public void goHome() {
-        userLabel.setText(currentUser.fullName + "  |  " + currentUser.role);
+        header.setUser(currentUser.fullName, currentUser.role.toString());
         switch (currentUser.role) {
             case PET_OWNER -> { ownerHome.refresh(); showScreen("ownerHome"); showOwnerReminders(); }
             case VETERINARIAN -> { vetHome.refresh(); showScreen("vetHome"); }
@@ -330,7 +308,7 @@ public class Main extends JFrame {
     }
 
     public void logout() {
-        userLabel.setText("");
+        header.clearUser();
         currentUser = null;
         showScreen("login");
     }
@@ -352,6 +330,7 @@ public class Main extends JFrame {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception ignored) { }
         setGlobalFont(new Font("Segoe UI", Font.PLAIN, 14));
+        Theme.installDefaults();
 
         SwingUtilities.invokeLater(() -> new Main().setVisible(true));
     }
